@@ -12,7 +12,7 @@ A dashboard for one field in Bangladesh that joins three things:
 
 ```
 web/        Next.js app (Vercel). Field / Forecast / Advisor.
-api/        FastAPI model service (Hugging Face Space, Docker): /health, /meta, /history, /predict
+api/        FastAPI model service (Docker, deployed on Render via render.yaml): /health, /meta, /history, /predict
 research/   fertilizer.md: the BARC tables and probe caveats behind the Advisor
 PRODUCT.md  product brief
 ```
@@ -34,7 +34,7 @@ Environment variables (`web/.env.local`, or the Vercel project settings):
 |---|---|
 | `THINGSPEAK_CHANNEL_ID` | ThingSpeak channel of the soil probe |
 | `THINGSPEAK_READ_KEY` | its read API key (server-side only) |
-| `NEXT_PUBLIC_MODEL_API_URL` | base URL of the model API, e.g. the Space URL |
+| `NEXT_PUBLIC_MODEL_API_URL` | base URL of the model API, e.g. the Render service URL |
 
 Replay data: after recording a session, run `node scripts/export-replay.mjs --since <ISO time>` in `web/`
 and commit `web/data/replay.json`.

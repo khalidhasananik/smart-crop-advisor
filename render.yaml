@@ -1,0 +1,12 @@
+# Render Blueprint: the model API (api/) as a free Docker web service.
+services:
+  - type: web
+    name: crop-yield-api
+    runtime: docker
+    rootDir: api
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    region: singapore
+    healthCheckPath: /health
+    autoDeploy: true
