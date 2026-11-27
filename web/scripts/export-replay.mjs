@@ -1,7 +1,7 @@
 // Export a real recording session from ThingSpeak into data/replay.json.
 // Usage (from web/):  node scripts/export-replay.mjs [--since 2026-11-28T08:00:00Z] [--until ...]
 // Reads THINGSPEAK_CHANNEL_ID and THINGSPEAK_READ_KEY from .env.local. Drops rows where the
-// probe returned its "no reading" value (65535 / 6553.5). Never edit the output by hand.
+// probe returned its "no reading" value (65535 / 6553.5) or an all-zero frame. Never edit the output by hand.
 import { readFileSync, writeFileSync } from "node:fs";
 
 const env = Object.fromEntries(
@@ -44,7 +44,7 @@ const readings = feeds
       rssi: rssi !== null && rssi < 0 ? rssi : null,
     };
   })
-  .filter((r) => [r.moisture, r.ec, r.ph, r.n, r.p, r.k].some((v) => v !== null));
+  .filter((r) => [r.moisture, r.ec, r.ph, r.n, r.p, r.k].some((v) => v !== null && v !== 0));
 
 if (readings.length === 0) {
   console.error(`No probe readings in that window (${feeds.length} rows, all "no reading"). Nothing written.`);

@@ -24,9 +24,12 @@ export function parseField(raw: unknown): number | null {
   return v;
 }
 
-/** True when the radio posted a row but the probe itself returned nothing. */
+/**
+ * True when the radio posted a row but the probe itself returned nothing: either its
+ * "no reading" values (65535) or an all-zero frame (a garbled reply; soil pH is never 0).
+ */
 export function probeSilent(r: Reading): boolean {
-  return [r.moisture, r.ec, r.ph, r.n, r.p, r.k].every((v) => v === null);
+  return [r.moisture, r.ec, r.ph, r.n, r.p, r.k].every((v) => v === null || v === 0);
 }
 
 // SRDI pH classes (FRG 2024, Appendix 14)
