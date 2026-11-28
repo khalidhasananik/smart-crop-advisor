@@ -77,4 +77,5 @@ export function soilWarnings(r: Reading | null): Warning[] {
   return w;
 }
 
-export const STALE_AFTER_MS = 5 * 60 * 1000;
+// The board posts every 10 min, so a reading counts as current for 1.5 intervals.
+export const STALE_AFTER_MS = 15 * 60 * 1000;
