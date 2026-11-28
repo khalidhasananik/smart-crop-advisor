@@ -14,8 +14,23 @@ A dashboard for one field in Bangladesh that joins three things:
 web/        Next.js app (Vercel). Field / Forecast / Advisor.
 api/        FastAPI model service (Docker, deployed on Render via render.yaml): /health, /meta, /history, /predict
 research/   fertilizer.md: the BARC tables and probe caveats behind the Advisor
+meetings/   the ML notebooks, one per step (Meeting02 baseline ... Meeting05 final model) + explainers
+Datasets/   Data.csv (yearly) and Data_Monthly.csv (monthly weather), used by the notebooks and api/train.py
+hardware/   esp32_soil: ESP32 + MAX485 + 7-in-1 probe -> ThingSpeak; probe_debug: wiring/probe test
 PRODUCT.md  product brief
 ```
+
+## Hardware
+
+| MAX485 module | ESP32 | | Soil probe wire | Goes to |
+|---|---|---|---|---|
+| RO | G17 | | Brown (+) | 5V |
+| DI | G16 | | Black (-) | GND |
+| RE + DE | G4 | | Yellow | MAX485 A |
+| VCC / GND | 3V3 / GND | | Blue | MAX485 B |
+
+Copy `hardware/esp32_soil/secrets.example.h` to `secrets.h`, fill in Wi-Fi and ThingSpeak values, and upload with
+the Arduino IDE (board "ESP32 Dev Module", library "ThingSpeak"). Modbus RTU, 4800 baud, address 1.
 
 ## Run locally
 

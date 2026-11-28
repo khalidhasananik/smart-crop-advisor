@@ -6,3 +6,6 @@ __pycache__/
 node_modules/
 .next/
 .vercel/
+
+# ESP32 Wi-Fi and ThingSpeak keys
+hardware/**/secrets.h
