@@ -163,7 +163,7 @@ know area drives production and the split is random. The time-based split will t
 3. Run all cells. When the upload button appears, choose `Data.csv`.
 
 **Local (VS Code)**
-1. Open the notebook and select the `cse499` kernel (see `SETUP.md`).
+1. Open the notebook and select a Python 3 environment with pandas, scikit-learn and seaborn.
 2. Keep Step 0 as is (*Option B*, which reads `../../Datasets/Data.csv`). If `Data.csv`
    sits in the same folder as the notebook, set `DATA_PATH = 'Data.csv'` instead.
 3. Run the cells in order, starting with Step 0.

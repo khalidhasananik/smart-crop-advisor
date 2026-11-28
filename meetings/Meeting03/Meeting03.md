@@ -219,7 +219,7 @@ Fixing that is a next step.
    (XGBoost is already installed on Colab.)
 
 **Local (VS Code)**
-1. Open the notebook and select the `cse499` kernel (or any Python environment
+1. Open the notebook and select a Python 3 environment
    with pandas, scikit-learn, seaborn and xgboost).
 2. Step 0, *Option B*, reads `../../Datasets/Data.csv`. If `Data.csv` sits in
    the same folder as the notebook, change it to `DATA_PATH = 'Data.csv'`.

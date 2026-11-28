@@ -221,7 +221,7 @@ dashboard has to ask for.
 
 **Local (VS Code)**
 
-1. Open the notebook and select the `cse499` kernel (or any Python environment
+1. Open the notebook and select a Python 3 environment
    with pandas, scikit-learn 1.4+, seaborn and xgboost).
 2. Step 0, _Option B_, reads `../../Datasets/Data_Monthly.csv`.
 3. Run the cells **in order**. Step 4 trains 15 models and takes about a minute.
